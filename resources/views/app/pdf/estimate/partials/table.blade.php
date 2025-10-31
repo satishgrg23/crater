@@ -1,7 +1,7 @@
-<table width="100%" class="items-table" cellspacing="0" border="0">
+<table width="100%" class="items-table" cellspacing="0" border="1">
     <tr class="item-table-heading-row">
         <th width="2%" class="pr-20 text-right item-table-heading">#</th>
-        <th width="40%" class="pl-0 text-left item-table-heading">@lang('pdf_items_label')</th>
+        <th width="40%" class="pl-10 text-left item-table-heading">@lang('pdf_items_label')</th>
         @foreach($customFields as $field)
             <th class="text-right item-table-heading">{{ $field->label }}</th>
         @endforeach
@@ -24,7 +24,7 @@
                 {{$index}}
             </td>
             <td
-                class="pl-0 text-left item-cell"
+                class="pl-10 text-left item-cell"
             >
                 <span>{{ $item->name }}</span><br>
                 <span
@@ -70,7 +70,7 @@
     @endforeach
 </table>
 
-<hr class="item-cell-table-hr">
+{{--<hr class="item-cell-table-hr">--}}
 
 <div class="total-display-container">
     <table width="100%" cellspacing="0px" border="0" class="total-display-table @if(count($estimate->items) > 12) page-break @endif">
@@ -101,7 +101,7 @@
                 </tr>
             @endif
         @endif
-        
+
         @if ($estimate->tax_per_item === 'YES')
             @foreach ($taxes as $tax)
                 <tr>
@@ -125,14 +125,10 @@
                 </tr>
             @endforeach
         @endif
-        
+
         <tr>
-            <td class="py-3"></td>
-            <td class="py-3"></td>
-        </tr>
-        <tr>
-            <td class="border-0 total-border-left total-table-attribute-label">@lang('pdf_total')</td>
-            <td class="py-8 border-0 total-border-right item-cell total-table-attribute-value" style="color: #5851D8">
+            <td class="border-0 total-table-attribute-label">@lang('pdf_total')</td>
+            <td class="py-2 border-0 item-cell total-table-attribute-value">
                 {!! format_money_pdf($estimate->total, $estimate->customer->currency)!!}
             </td>
         </tr>
