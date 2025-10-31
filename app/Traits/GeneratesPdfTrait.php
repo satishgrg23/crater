@@ -25,10 +25,11 @@ trait GeneratesPdfTrait
         App::setLocale($locale);
 
         $pdf = $this->getPDFData();
+        $name = $this->customer->contact_name;
 
         return response()->make($pdf->stream(), 200, [
             'Content-Type' => 'application/pdf',
-            'Content-Disposition' => 'inline; filename="'.$this[$collection_name.'_number'].'.pdf"',
+            'Content-Disposition' => 'inline; filename="'.$this[$collection_name.'_number'].'-'.$name.'.pdf"',
         ]);
     }
 
@@ -124,6 +125,7 @@ trait GeneratesPdfTrait
             '{SHIPPING_ADDRESS_STREET_2}' => $shippingAddress->address_street_2,
             '{SHIPPING_PHONE}' => $shippingAddress->phone,
             '{SHIPPING_ZIP_CODE}' => $shippingAddress->zip,
+            '{BILLING_ADDRESS_MAIN_NAME}' => $customer->contact_name,
             '{BILLING_ADDRESS_NAME}' => $billingAddress->name,
             '{BILLING_COUNTRY}' => $billingAddress->country_name,
             '{BILLING_STATE}' => $billingAddress->state,
@@ -139,6 +141,8 @@ trait GeneratesPdfTrait
             '{COMPANY_ADDRESS_STREET_1}' => $companyAddress->address_street_1,
             '{COMPANY_ADDRESS_STREET_2}' => $companyAddress->address_street_2,
             '{COMPANY_PHONE}' => $companyAddress->phone,
+            '{COMPANY_EMAIL}' => $this->company->email,
+            '{COMPANY_ACN}' => $this->company->acn,
             '{COMPANY_ZIP_CODE}' => $companyAddress->zip,
             '{CONTACT_DISPLAY_NAME}' => $customer->name,
             '{PRIMARY_CONTACT_NAME}' => $customer->contact_name,
