@@ -1482,9 +1482,9 @@
     "request_limit_met": "Api request limit exceeded.",
     "address_incomplete": "Incomplete Address"
   },
-  "pdf_estimate_label": "Estimate",
-  "pdf_estimate_number": "Estimate Number",
-  "pdf_estimate_date": "Estimate Date",
+  "pdf_estimate_label": "Quote",
+  "pdf_estimate_number": "Quote Number",
+  "pdf_estimate_date": "Quote Date",
   "pdf_estimate_expire_date": "Expiry Date",
   "pdf_invoice_label": "Invoice",
   "pdf_invoice_number": "Invoice Number",
@@ -1519,7 +1519,7 @@
   "pdf_total_tax_label": "TOTAL TAX",
   "pdf_tax_types_label": "Tax Types",
   "pdf_expenses_label": "Expenses",
-  "pdf_bill_to": "Bill to,",
+  "pdf_bill_to": "Bill To,",
   "pdf_ship_to": "Ship to,",
   "pdf_received_from": "Received from:",
   "pdf_tax_label": "Tax"
